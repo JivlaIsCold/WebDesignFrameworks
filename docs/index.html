@@ -1,33 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    </script>
     <link rel="stylesheet" href="./assets/app.css">
     <title>Project</title>
 </head>
-<body class="bg-gray-100">
+<body class="bg-background text-text">
 
     <main>
         <header class="px-4 py-5 sm:px-6 lg:px-8">
-            <nav class="mx-auto max-w-7xl rounded-3xl border-2 border-stroke bg-white px-5 py-4 sm:px-7">
+            <nav class="mx-auto max-w-7xl rounded-3xl border-2 border-stroke bg-surface-navigation px-5 py-4 sm:px-7">
 
                 <div class="flex flex-wrap items-center justify-between gap-6">
 
-                    <h4 class="text-h4 font-semibold text-text">Websitify</h4>
+                    <h4 class="text-h4 font-semibold text-text-on-accent">Websitify</h4>
                     <ul class="flex gap-6">
-                        <li><a href="index.html" class="text-h5 font-normal text-text hover:text-accent">Home</a></li>
-                        <li><a href="help.html" class="text-h5 font-normal text-text hover:text-accent">Help</a></li>
-                        <li><a href="about.html" class="text-h5 font-normal text-text hover:text-accent">About</a></li>
+                        <li><a href="index.html" class="NavLink">Home</a></li>
+                        <li><a href="help.html" class="NavLink">Help</a></li>
+                        <li><a href="about.html" class="NavLink">About</a></li>
                     </ul>
-                    <a href="#" class="btn">Get Started</a>
-                    
+                    <div class="flex items-center gap-3">
+                        <button id="theme-toggle" type="button" class="btn" aria-pressed="false">Dark mode</button>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+
                 </div>
 
             </nav>
         </header>
     </main>
+
+    <script>
+        const toggle = document.getElementById("theme-toggle");
+        const sync = () => {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            toggle.setAttribute("aria-pressed", isDark);
+            toggle.textContent = isDark ? "Light mode" : "Dark mode";
+        };
+        sync();
+        toggle.addEventListener("click", () => {
+            const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem("theme", next);
+            sync();
+        });
+    </script>
 
 </body>
 </html>

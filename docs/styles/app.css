@@ -2,37 +2,136 @@
 
 @import "tailwindcss";
 
+/* Lets dark: utilities follow the toggle instead of the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Your site's design tokens go in an @theme block here, from your own Figma
-   variables. That is week 7. Until then this file only imports Tailwind. */
+
+/* Light values, from the Light mode of my Figma "Variable collection".
+   Tokens marked "fixed" are the same in both themes, so they are never
+   redefined in the dark block below. */
 
 @theme {
-   --color-background: #F8F9FB;
-   --color-accent: #FFB84D;
-   --color-accent-light: #FFD99F;
+   /* Week 7 tokens */
+   --color-background: #F8F9FB;        
+   --color-accent: #FFB84D;            
+   --color-accent-light: #FFD99F;      
    --color-border: #F0F0F0;
-   --color-text: #282828;
-   --color-stroke: #E3E3E3;
-   
+   --color-text: #282828;              
+   --color-stroke: #E3E3E3;           
+
+   /* Text */
+   --color-text-secondary: #282828;
+   --color-text-on-accent: #282828;   
+
+   /* Surfaces */
+   --color-surface-navigation: #FFFFFF;
+   --color-surface-raised: #F8F9FB;
+   --color-surface-placeholder: #D9D9D9; 
+
+   /* Borders and focus */
+   --color-border-button: #FFAC2E;
+   --color-border-raised: #FFD99F;   
+   --color-border-divider: #282828;
+   --color-focus: #282828;            
+
+   /* Hero waves, fixed */
+   --color-hero-wave-1: #FF9A24;
+   --color-hero-wave-2: #F4770E;
+   --color-hero-wave-3: #D65308;
+   --color-hero-wave-4: #B33405;
+   --color-hero-wave-5: #831B03;
+
+   /* Cards */
+   --color-surface-card-rose: #FDE8E8;
+   --color-border-card-rose: #E6D8EF;
+   --color-icon-rose: #9B1C1C;
+
+   --color-surface-card-amber: #FFF4D6;
+   --color-border-card-amber: #E6D8EF;
+   --color-icon-amber: #8A5A00;
+
+   --color-surface-card-blue: #E3F2FD;
+   --color-border-card-blue: #E6D8EF;
+   --color-icon-blue: #0B5394;
+
+   --color-surface-card-green: #E8F5E9;
+   --color-border-card-green: #E6D8EF;
+   --color-icon-green: #1B6B3A;
+
+   /* Reviews */
+   --color-surface-review-rose: #FDE8E8;
+   --color-border-review-rose: #F28B9B73;
+   --color-surface-review-amber: #FFD99F;
+   --color-border-review-amber: #F2C14E73;
+   --color-surface-review-blue: #E3F2FD;
+   --color-border-review-blue: #6AA8F273;
+
    --font-sans: "Atkinson Hyperlegible Next", sans-serif;
 
-
-   
    --text-p: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
    --text-h5: clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem);
    --text-h4: clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem);
    --text-h3: clamp(1.944rem, 1.7405rem + 0.9044vw, 2.4414rem);
    --text-h2: clamp(2.3328rem, 2.0387rem + 1.3072vw, 3.0518rem);
    --text-h1: clamp(2.7994rem, 2.384rem + 1.8461vw, 3.8147rem);
-   
-   
+
    --spacing: 0.25rem;
+}
 
 
+
+
+[data-theme="dark"] {
+   --color-background: #121418;
+   --color-text: #E6E6E6;
+   --color-text-secondary: #A0A0A0;
+
+   --color-surface-navigation: #1C1F24;
+   --color-surface-raised: #1C1F24;
+
+   --color-border-divider: #A0A0A0;
+   --color-focus: #E6E6E6;
+
+   --color-surface-card-rose: #2A1F23;
+   --color-border-card-rose: #F28B9B4D;
+   --color-icon-rose: #F28B9B;
+
+   --color-surface-card-amber: #2A2619;
+   --color-border-card-amber: #F2C14E4D;
+   --color-icon-amber: #F2C14E;
+
+   --color-surface-card-blue: #1B2330;
+   --color-border-card-blue: #6AA8F24D;
+   --color-icon-blue: #6AA8F2;
+
+   --color-surface-card-green: #1C2A22;
+   --color-border-card-green: #6CCB8A4D;
+   --color-icon-green: #6CCB8A;
+
+   --color-surface-review-rose: #2A1F23;
+   --color-border-review-rose: #F28B9BA6;
+   --color-surface-review-amber: #2A2619;
+   --color-border-review-amber: #F2C14EA6;
+   --color-surface-review-blue: #1B2330;
+   --color-border-review-blue: #6AA8F2A6;
+
+   color-scheme: dark;
+}
+
+
+@layer base {
+   body {
+      @apply bg-background text-text font-sans;
+   }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center rounded-full border-2 border-accent-light bg-accent px-5 py-1.5 text-p font-medium text-text transition-colors hover:bg-accent-light;
-  }
+   /* text-on-accent, not text: the button stays light in both themes,
+      so its text must not turn light in dark mode. */
+   .btn {
+      @apply inline-flex items-center justify-center rounded-full border-2 border-accent bg-accent-light px-5 py-1.5 text-p font-medium text-text-on-accent transition-colors hover:bg-accent hover:border-accent-light focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+   }
+   .NavLink {
+      @apply rounded-sm text-h5 font-normal text-text underline-offset-4 hover:underline hover:decoration-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation;
+   }
 }
