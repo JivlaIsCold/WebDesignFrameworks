@@ -26,35 +26,14 @@
     --color-accent-light: #FFD99F;
     --color-text: #282828;
     --color-stroke: #E3E3E3;
-    --color-text-secondary: #282828;
     --color-text-on-accent: #282828;
     --color-surface-navigation: #FFFFFF;
-    --color-surface-raised: #F8F9FB;
-    --color-border-divider: #282828;
     --color-focus: #282828;
     --color-hero-wave-1: #FF9A24;
     --color-hero-wave-2: #F4770E;
     --color-hero-wave-3: #D65308;
     --color-hero-wave-4: #B33405;
     --color-hero-wave-5: #831B03;
-    --color-surface-card-rose: #FDE8E8;
-    --color-border-card-rose: #E6D8EF;
-    --color-icon-rose: #9B1C1C;
-    --color-surface-card-amber: #FFF4D6;
-    --color-border-card-amber: #E6D8EF;
-    --color-icon-amber: #8A5A00;
-    --color-surface-card-blue: #E3F2FD;
-    --color-border-card-blue: #E6D8EF;
-    --color-icon-blue: #0B5394;
-    --color-surface-card-green: #E8F5E9;
-    --color-border-card-green: #E6D8EF;
-    --color-icon-green: #1B6B3A;
-    --color-surface-review-rose: #FDE8E8;
-    --color-border-review-rose: #F28B9B73;
-    --color-surface-review-amber: #FFD99F;
-    --color-border-review-amber: #F2C14E73;
-    --color-surface-review-blue: #E3F2FD;
-    --color-border-review-blue: #6AA8F273;
     --text-p: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
     --text-h5: clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem);
     --text-h4: clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem);
@@ -235,9 +214,6 @@
   .flex {
     display: flex;
   }
-  .table {
-    display: table;
-  }
   .size-10 {
     width: calc(var(--spacing) * 10);
     height: calc(var(--spacing) * 10);
@@ -254,14 +230,8 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
-  .border-collapse {
-    border-collapse: collapse;
-  }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
-  }
-  .resize {
-    resize: both;
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -300,10 +270,6 @@
   }
   .rounded-lg {
     border-radius: var(--radius-lg);
-  }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
   }
   .border-2 {
     border-style: var(--tw-border-style);
@@ -390,15 +356,8 @@
   .text-text {
     color: var(--color-text);
   }
-  .text-text-on-accent {
-    color: var(--color-text-on-accent);
-  }
   .underline {
     text-decoration-line: underline;
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
   }
   @media (hover: hover) {
     .hover\:text-accent:hover {
@@ -411,9 +370,6 @@
     }
     .sm\:px-7 {
       padding-inline: calc(var(--spacing) * 7);
-    }
-    .sm\:px-10 {
-      padding-inline: calc(var(--spacing) * 10);
     }
   }
   @media (width >= 64rem) {
@@ -479,9 +435,11 @@
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
     &:hover {
       @media (hover: hover) {
-        border-color: var(--color-accent-light);
+        border-color: var(--color-hero-wave-3);
       }
     }
     &:hover {
@@ -505,7 +463,16 @@
       --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
     }
     &:focus-visible {
-      --tw-ring-offset-color: var(--color-background);
+      --tw-ring-offset-color: var(--color-surface-navigation);
+    }
+    &:active {
+      border-color: var(--color-hero-wave-4);
+    }
+    &:active {
+      background-color: var(--color-hero-wave-1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: none;
     }
   }
   .NavLink {
@@ -514,6 +481,7 @@
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
     color: var(--color-text);
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     &:hover {
       @media (hover: hover) {
@@ -522,7 +490,7 @@
     }
     &:hover {
       @media (hover: hover) {
-        text-decoration-color: var(--color-accent);
+        text-decoration-color: var(--color-hero-wave-3);
       }
     }
     &:focus {
@@ -542,6 +510,16 @@
     }
     &:focus-visible {
       --tw-ring-offset-color: var(--color-surface-navigation);
+    }
+    &[aria-current="page"] {
+      --tw-font-weight: var(--font-weight-bold);
+      font-weight: var(--font-weight-bold);
+    }
+    &[aria-current="page"] {
+      text-decoration-line: underline;
+    }
+    &[aria-current="page"] {
+      text-decoration-color: var(--color-text);
     }
   }
 }
@@ -579,10 +557,9 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-outline-style {
+@property --tw-duration {
   syntax: "*";
   inherits: false;
-  initial-value: solid;
 }
 @property --tw-shadow {
   syntax: "*";
@@ -660,7 +637,7 @@
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-font-weight: initial;
-      --tw-outline-style: solid;
+      --tw-duration: initial;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
       --tw-shadow-alpha: 100%;
