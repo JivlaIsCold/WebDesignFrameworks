@@ -18,22 +18,32 @@
                 <div class="flex flex-wrap items-center justify-between gap-6">
 
                     <h4 class="text-h4 font-semibold text-text-on-text">Websitify</h4>
-                    <ul class="flex gap-6">
+                    <ul class="hidden gap-6 sm:flex">
                         <li><a href="index.html" class="NavLink" aria-current="page">Home</a></li>
                         <li><a href="help.html" class="NavLink">Help</a></li>
                         <li><a href="about.html" class="NavLink">About</a></li>
                     </ul>
-                    <div class="flex items-center gap-3">
+                    <div class="hidden items-center gap-3 sm:flex">
                         <button id="theme-toggle" type="button" class="btn" aria-pressed="false">Dark mode</button>
                         <a href="#" class="btn">Get Started</a>
                     </div>
+                    <div class ="sm:hidden">
+                        <button type="button" class="sm:hidden rounded-sm p-2 text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation" aria-label="Menu" aria-expanded="false">
+                            <svg viewBox="0 0 56 44" width="40" height="32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" focusable="false">
+                                <line x1="0" y1="1.5" x2="56" y2="1.5" />
+                                <line x1="0" y1="22" x2="56" y2="22" />
+                                <line x1="0" y1="42.5" x2="56" y2="42.5" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
-                
             </nav>
         </header>
             <section class="px-4 sm:px-6 lg:px-8" aria-label="Introduction">
             <div class="relative mx-auto min-h-80 max-w-7xl overflow-hidden rounded-[30px] bg-accent lg:min-h-[513px]">
+               
+                
                 <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full" viewBox="0 0 1200 201" aria-hidden="true" focusable="false">
                     <path class="fill-hero-wave-1" d="M0 55L171 4L343 49L514 57L686 0L857 13L1029 17L1200 37V201H0Z"/>
                     <path class="fill-hero-wave-2" transform="translate(0 34)" d="M0 6L171 41L343 31L514 48L686 33L857 53L1029 0L1200 27V167H0Z"/>
@@ -41,7 +51,9 @@
                     <path class="fill-hero-wave-4" transform="translate(0 101)" d="M0 14L171 27L343 39L514 0L686 12L857 41L1029 20H1200V100H0Z"/>
                     <path class="fill-hero-wave-5" transform="translate(0 139)" d="M0 37L171 0L343 25L514 18L686 22L857 38L1029 36L1200 22V62H0Z"/>
                 </svg>
+                
             </div>
+            
         </section>
     </main>
 
