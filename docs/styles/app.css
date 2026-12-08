@@ -1,138 +1,168 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap');
-
+ 
 @import "tailwindcss";
+ 
 
-/* Lets dark: utilities follow the toggle instead of the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-
-/* Light values, from the Light mode of my Figma "Variable collection".
-   Tokens marked "fixed" are the same in both themes, so they are never
-   redefined in the dark block below. */
-
+ 
+ 
+/* Light values */
+ 
 @theme {
-   /* Week 7 tokens */
-   --color-background: #F8F9FB;        
-   --color-accent: #FFB84D;            
-   --color-accent-light: #FFD99F;      
-   --color-border: #F0F0F0;
-   --color-text: #282828;              
-   --color-stroke: #E3E3E3;           
-
-   /* Text */
+  
+   --color-background: #F8F9FB;         
+   --color-text: #282828;                
    --color-text-secondary: #282828;
-   --color-text-on-accent: #282828;   
-
-   /* Surfaces */
-   --color-surface-navigation: #FFFFFF;
+   --color-text-on-accent: #282828;      
+   --color-text-accent: #7C2D12;        
+   --color-accent-strong: #B33405;       
+   --color-border: #E5DDD6;              
+   --color-stroke: #E5DDD6;              
+ 
+   --color-accent: #FFB84D;              
+   --color-accent-light: #FFD99F;
+   --color-accent-hover: #F59E0B;        
+   --color-accent-active: #E8890A;
+   --color-border-button: #E8962A;       
+   --color-border-button-hover: #B45309; 
+ 
+   
+   --color-surface-navigation: #FFFFFF;  
    --color-surface-raised: #F8F9FB;
-   --color-surface-placeholder: #D9D9D9; 
-
-   /* Borders and focus */
-   --color-border-button: #FFAC2E;
-   --color-border-raised: #FFD99F;   
+   --color-surface-placeholder: #D9D9D9;
+   --color-surface-hero: #FDE8E8;        
+   --color-surface-section: #FFF8EE;    
+ 
+   --color-border-raised: #FFD99F;
    --color-border-divider: #282828;
-   --color-focus: #282828;            
-
-   /* Hero waves, fixed */
+   --color-border-input: #B33405;        
+   --color-focus: #282828;
+ 
    --color-hero-wave-1: #FF9A24;
    --color-hero-wave-2: #F4770E;
    --color-hero-wave-3: #D65308;
    --color-hero-wave-4: #B33405;
    --color-hero-wave-5: #831B03;
-
-   /* Cards */
+ 
+   
    --color-surface-card-rose: #FDE8E8;
-   --color-border-card-rose: #E6D8EF;
+   --color-border-card-rose: #F28B9B;
    --color-icon-rose: #9B1C1C;
-
+ 
    --color-surface-card-amber: #FFF4D6;
-   --color-border-card-amber: #E6D8EF;
-   --color-icon-amber: #8A5A00;
-
+   --color-border-card-amber: #F2C14E;
+   --color-icon-amber: #6B4500;
+ 
    --color-surface-card-blue: #E3F2FD;
-   --color-border-card-blue: #E6D8EF;
+   --color-border-card-blue: #6AA8F2;
    --color-icon-blue: #0B5394;
-
+ 
    --color-surface-card-green: #E8F5E9;
-   --color-border-card-green: #E6D8EF;
-   --color-icon-green: #1B6B3A;
-
-   /* Reviews */
+   --color-border-card-green: #7CC08F;
+   --color-icon-green: #145A30;
+ 
+   /* Reviews (same tints as the cards) */
    --color-surface-review-rose: #FDE8E8;
-   --color-border-review-rose: #F28B9B73;
-   --color-surface-review-amber: #FFD99F;
-   --color-border-review-amber: #F2C14E73;
+   --color-border-review-rose: #F28B9B;
+   --color-surface-review-amber: #FFF4D6;
+   --color-border-review-amber: #F2C14E;
    --color-surface-review-blue: #E3F2FD;
-   --color-border-review-blue: #6AA8F273;
-
+   --color-border-review-blue: #6AA8F2;
+ 
    --font-sans: "Atkinson Hyperlegible Next", sans-serif;
-
+ 
    --text-p: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
    --text-h5: clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem);
    --text-h4: clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem);
    --text-h3: clamp(1.944rem, 1.7405rem + 0.9044vw, 2.4414rem);
    --text-h2: clamp(2.3328rem, 2.0387rem + 1.3072vw, 3.0518rem);
    --text-h1: clamp(2.7994rem, 2.384rem + 1.8461vw, 3.8147rem);
-
+ 
    --spacing: 0.25rem;
 }
-
-
-
-
+ 
+ 
+/* Dark values */
+ 
 [data-theme="dark"] {
+   
    --color-background: #121418;
-   --color-text: #E6E6E6;
+   --color-text: #EDEDED;
    --color-text-secondary: #A0A0A0;
+   --color-text-accent: #FFB84D;
+   --color-accent-strong: #FFB84D;
+   --color-border: #4A4550;
+   --color-stroke: #4A4550;
+ 
 
+   --color-accent-hover: #FFD08A;
+   --color-accent-active: #FFE3B8;
+   --color-border-button: #FFD99F;
+   --color-border-button-hover: #FFF1DB;
+ 
+  
    --color-surface-navigation: #1C1F24;
    --color-surface-raised: #1C1F24;
-
+   --color-surface-hero: #2A1B1E;
+   --color-surface-section: #1E1A15;
+ 
+   
    --color-border-divider: #A0A0A0;
-   --color-focus: #E6E6E6;
-
-   --color-surface-card-rose: #2A1F23;
-   --color-border-card-rose: #F28B9B4D;
-   --color-icon-rose: #F28B9B;
-
-   --color-surface-card-amber: #2A2619;
-   --color-border-card-amber: #F2C14E4D;
-   --color-icon-amber: #F2C14E;
-
-   --color-surface-card-blue: #1B2330;
-   --color-border-card-blue: #6AA8F24D;
-   --color-icon-blue: #6AA8F2;
-
-   --color-surface-card-green: #1C2A22;
-   --color-border-card-green: #6CCB8A4D;
-   --color-icon-green: #6CCB8A;
-
-   --color-surface-review-rose: #2A1F23;
-   --color-border-review-rose: #F28B9BA6;
-   --color-surface-review-amber: #2A2619;
-   --color-border-review-amber: #F2C14EA6;
-   --color-surface-review-blue: #1B2330;
-   --color-border-review-blue: #6AA8F2A6;
-
+   --color-border-input: #FFB84D;
+   --color-focus: #EDEDED;
+ 
+   
+   --color-hero-wave-1: #C2611A;
+   --color-hero-wave-2: #A64A12;
+   --color-hero-wave-3: #86370C;
+   --color-hero-wave-4: #662608;
+   --color-hero-wave-5: #461704;
+ 
+   
+   --color-surface-card-rose: #2E1B20;
+   --color-border-card-rose: #8A3A48;
+   --color-icon-rose: #FF9AA8;
+ 
+   --color-surface-card-amber: #2D2512;
+   --color-border-card-amber: #8A6A1E;
+   --color-icon-amber: #FFD27A;
+ 
+   --color-surface-card-blue: #132338;
+   --color-border-card-blue: #2F5F96;
+   --color-icon-blue: #8CC4FF;
+ 
+   --color-surface-card-green: #142A1C;
+   --color-border-card-green: #2F7448;
+   --color-icon-green: #86D9A0;
+ 
+   
+   --color-surface-review-rose: #2E1B20;
+   --color-border-review-rose: #8A3A48;
+   --color-surface-review-amber: #2D2512;
+   --color-border-review-amber: #8A6A1E;
+   --color-surface-review-blue: #132338;
+   --color-border-review-blue: #2F5F96;
+ 
    color-scheme: dark;
 }
-
-
+ 
+ 
 @layer base {
    body {
       @apply bg-background text-text font-sans;
    }
 }
-
+ 
 @layer components {
-  
-   .btn {
-      @apply inline-flex items-center justify-center rounded-full border-2 border-accent bg-accent-light px-5 py-1.5 text-p font-medium text-text-on-accent transition-colors duration-150 motion-reduce:transition-none hover:bg-accent hover:border-hero-wave-3 active:bg-hero-wave-1 active:border-hero-wave-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation;
-   }
-
+ 
    
+   .btn {
+      @apply inline-flex items-center justify-center rounded-full border-2 border-border-button bg-accent px-5 py-1.5 text-p font-medium text-text-on-accent transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-hover hover:border-border-button-hover active:bg-accent-active active:border-border-button-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation;
+   }
+ 
+ 
    .NavLink {
-      @apply rounded-sm text-h5 font-normal text-text underline-offset-4 decoration-2 hover:underline hover:decoration-hero-wave-3 aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-text focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation;
+      @apply rounded-sm text-h5 font-normal text-text-accent underline-offset-4 decoration-2 hover:underline hover:decoration-accent-strong aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation;
    }
 }

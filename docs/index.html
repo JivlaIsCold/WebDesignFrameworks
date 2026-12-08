@@ -7,53 +7,103 @@
         document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
     </script>
     <link rel="stylesheet" href="./assets/app.css">
-    <title>Project</title>
+    <title>Websitify</title>
 </head>
 <body class="bg-background text-text">
 
+    <header class="px-5 pt-5 lg:px-8 lg:pt-8">
+        <nav class="mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border-2 border-stroke bg-surface-navigation p-4 lg:flex-row lg:items-center lg:gap-8 lg:rounded-3xl lg:px-8 lg:py-4" aria-label="Main">
+
+            <div class="flex items-center justify-between gap-3 lg:shrink-0">
+                <a href="index.html" class="rounded-sm text-h5 font-semibold text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation lg:text-h4">Websitify</a>
+                <a href="#" class="btn min-h-15 rounded-xl font-semibold lg:hidden">Get Started</a>
+            </div>
+
+            <ul class="grid grid-cols-3 gap-1 lg:mx-auto lg:flex lg:gap-8">
+                <li><a href="index.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5" aria-current="page">Home</a></li>
+                <li><a href="help.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5">Help</a></li>
+                <li><a href="about.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5">About</a></li>
+            </ul>
+
+            <div class="flex items-center gap-3 lg:shrink-0">
+                <button id="theme-toggle" type="button" aria-pressed="false"
+                    class="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border-2 border-stroke bg-surface-navigation px-5 text-p font-semibold text-text transition-colors duration-150 motion-reduce:transition-none hover:border-accent-strong hover:bg-surface-hero focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation lg:min-h-0 lg:flex-none lg:rounded-full lg:py-2">
+                    Dark mode
+                </button>
+                <a href="#" class="btn hidden font-semibold lg:inline-flex">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
     <main>
-        <header class="px-4 py-5 sm:px-6 lg:px-8">
-            <nav class="mx-auto max-w-7xl rounded-3xl border-2 border-stroke bg-surface-navigation px-5 py-4 sm:px-7">
+        <section class="px-5 pt-8 lg:px-8 lg:pt-16" aria-labelledby="hero-title">
+            <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border-2 border-stroke bg-surface-hero lg:min-h-130">
 
-                <div class="flex flex-wrap items-center justify-between gap-6">
-
-                    <h4 class="text-h4 font-semibold text-text-on-text">Websitify</h4>
-                    <ul class="hidden gap-6 sm:flex">
-                        <li><a href="index.html" class="NavLink" aria-current="page">Home</a></li>
-                        <li><a href="help.html" class="NavLink">Help</a></li>
-                        <li><a href="about.html" class="NavLink">About</a></li>
-                    </ul>
-                    <div class="hidden items-center gap-3 sm:flex">
-                        <button id="theme-toggle" type="button" class="btn" aria-pressed="false">Dark mode</button>
-                        <a href="#" class="btn">Get Started</a>
-                    </div>
-                    <div class ="sm:hidden">
-                        <button type="button" class="sm:hidden rounded-sm p-2 text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation" aria-label="Menu" aria-expanded="false">
-                            <svg viewBox="0 0 56 44" width="40" height="32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" focusable="false">
-                                <line x1="0" y1="1.5" x2="56" y2="1.5" />
-                                <line x1="0" y1="22" x2="56" y2="22" />
-                                <line x1="0" y1="42.5" x2="56" y2="42.5" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-            </nav>
-        </header>
-            <section class="px-4 sm:px-6 lg:px-8" aria-label="Introduction">
-            <div class="relative mx-auto min-h-80 max-w-7xl overflow-hidden rounded-[30px] bg-accent lg:min-h-[513px]">
-               
-                
-                <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full" viewBox="0 0 1200 201" aria-hidden="true" focusable="false">
+                <svg class="pointer-events-none absolute inset-x-0 bottom-0 hidden h-auto w-full lg:block" viewBox="0 0 1200 201" aria-hidden="true" focusable="false">
                     <path class="fill-hero-wave-1" d="M0 55L171 4L343 49L514 57L686 0L857 13L1029 17L1200 37V201H0Z"/>
                     <path class="fill-hero-wave-2" transform="translate(0 34)" d="M0 6L171 41L343 31L514 48L686 33L857 53L1029 0L1200 27V167H0Z"/>
                     <path class="fill-hero-wave-3" transform="translate(0 62)" d="M0 22L171 45L343 46L514 9L686 59L857 53L1029 0L1200 27V139H0Z"/>
                     <path class="fill-hero-wave-4" transform="translate(0 101)" d="M0 14L171 27L343 39L514 0L686 12L857 41L1029 20H1200V100H0Z"/>
                     <path class="fill-hero-wave-5" transform="translate(0 139)" d="M0 37L171 0L343 25L514 18L686 22L857 38L1029 36L1200 22V62H0Z"/>
                 </svg>
-                
+
+                <div class="relative z-10 flex flex-col gap-5 p-5 sm:p-8 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-16 lg:pt-16 lg:pb-32">
+
+                    <div class="flex flex-col gap-5 lg:max-w-xl lg:flex-1 lg:gap-0">
+                        <p class="text-p font-semibold leading-tight text-text">A MORE COMFORTABLE WEB</p>
+
+                        <h1 id="hero-title" class="text-h1 font-semibold leading-tight text-text lg:mt-8 lg:leading-none">
+                            <span class="block">Browse Better.</span>
+                            <span class="block text-text-accent">See Clearer.</span>
+                        </h1>
+
+                        <p class="text-p leading-normal text-text lg:mt-5">
+                            Make every website easier to explore. Adjust text, colors, and contrast to browse the web your way.
+                        </p>
+
+                        <a href="#" class="btn min-h-15 w-full rounded-xl font-semibold lg:mt-8 lg:min-h-0 lg:w-auto lg:self-start lg:rounded-full lg:py-3 lg:text-h5">
+                            Add to Chrome
+                        </a>
+                    </div>
+
+                    <img src="./assets/hero-preview.png" width="525" height="348"
+                        alt="The Websitify panel open in a browser, showing Larger Text, Better Contrast, Dark Mode and Adjust Colours options"
+                        class="h-auto w-full object-contain lg:mt-5 lg:w-9/20 lg:max-w-lg lg:shrink-0">
+                </div>
+
             </div>
-            
+        </section>
+
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="intro-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 lg:gap-16">
+
+                <h2 id="intro-title" class="text-h2 font-semibold leading-tight text-text lg:text-center">See the Web Your Way</h2>
+
+                <div class="relative flex flex-col gap-5 lg:mx-auto lg:w-full lg:max-w-4xl lg:pb-8">
+
+                    <figure class="flex flex-col gap-5 rounded-2xl border-2 border-border-card-rose bg-surface-card-rose p-5 lg:max-w-3xl lg:flex-row-reverse lg:items-start lg:justify-end lg:rounded-4xl lg:py-4 lg:pr-32 lg:pl-8">
+
+                        <blockquote class="text-p leading-normal text-text lg:max-w-md lg:font-semibold">
+                            <p>"Our goal is to make the web more accessible for everyone by giving users with low vision the tools to customise their browsing experience to suit their needs."</p>
+                        </blockquote>
+
+                        <figcaption class="flex items-center gap-4 lg:w-25 lg:shrink-0 lg:flex-col lg:gap-1 lg:text-center">
+                            <img src="./assets/FounderImage.png" width="100" height="100" alt=""
+                                class="size-18 shrink-0 rounded-full object-cover lg:size-25">
+                            <span class="flex flex-col gap-1 lg:gap-0">
+                                <span class="text-p font-semibold leading-tight text-text">Ben</span>
+                                <span class="text-p leading-normal text-text lg:leading-tight">Founder</span>
+                            </span>
+                        </figcaption>
+
+                    </figure>
+
+                    <img src="./assets/preferences-preview.png" width="230" height="228"
+                        alt="The Websitify accessibility panel with Text Size, Contrast, Colour Filter and Dark Mode settings"
+                        class="h-auto w-56 self-center lg:absolute lg:-top-8 lg:right-0 lg:rotate-17">
+                </div>
+            </div>
         </section>
     </main>
 
