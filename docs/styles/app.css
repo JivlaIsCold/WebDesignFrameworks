@@ -174,4 +174,159 @@
    .SettingCard {
       @apply flex h-100 flex-col items-center justify-center gap-3 rounded-md border p-6 text-center lg:h-90;
    }
+   .FaqCard {
+      @apply flex flex-col gap-4 rounded-xl border border-border-card-blue bg-surface-card-blue p-6 lg:min-h-34 lg:gap-2 lg:rounded-2xl lg:py-5;
+   }
+   .FormInput {
+      @apply block min-h-16 w-full rounded-lg border border-icon-green bg-surface-navigation p-4 text-p leading-normal text-text placeholder:text-text/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card-green;
+   }
 }
+
+
+@theme {
+   --text-p: calc(clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem) * var(--text-scale, 1));
+   --text-h5: calc(clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem) * var(--text-scale, 1));
+   --text-h4: calc(clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem) * var(--text-scale, 1));
+   --text-h3: calc(clamp(1.944rem, 1.7405rem + 0.9044vw, 2.4414rem) * var(--text-scale, 1));
+   --text-h2: calc(clamp(2.3328rem, 2.0387rem + 1.3072vw, 3.0518rem) * var(--text-scale, 1));
+   --text-h1: calc(clamp(2.7994rem, 2.384rem + 1.8461vw, 3.8147rem) * var(--text-scale, 1));
+   --text-base: calc(1rem * var(--text-scale, 1));
+   --text-lg: calc(1.125rem * var(--text-scale, 1));
+}
+ 
+:root[data-text-size="small"] {
+   --text-scale: 0.875;
+}
+ 
+:root[data-text-size="large"] {
+   --text-scale: 1.25;
+}
+ 
+:root[data-contrast="high"] {
+   --color-background: #FFFFFF;
+   --color-text: #000000;
+   --color-text-secondary: #000000;
+   --color-text-on-accent: #000000;
+   --color-text-accent: #6B1D00;
+   --color-accent-strong: #000000;
+   --color-border: #000000;
+   --color-stroke: #000000;
+   --color-accent: #FFB84D;
+   --color-accent-hover: #F59E0B;
+   --color-accent-active: #E8890A;
+   --color-border-button: #000000;
+   --color-border-button-hover: #000000;
+   --color-surface-navigation: #FFFFFF;
+   --color-surface-raised: #FFFFFF;
+   --color-surface-hero: #FFFFFF;
+   --color-surface-section: #FFFFFF;
+   --color-border-divider: #000000;
+   --color-border-input: #000000;
+   --color-focus: #000000;
+   --color-surface-card-rose: #FFFFFF;
+   --color-surface-card-amber: #FFFFFF;
+   --color-surface-card-blue: #FFFFFF;
+   --color-surface-card-green: #FFFFFF;
+   --color-border-card-rose: #000000;
+   --color-border-card-amber: #000000;
+   --color-border-card-blue: #000000;
+   --color-border-card-green: #000000;
+   color-scheme: light;
+}
+ 
+:root[data-theme="dark"][data-contrast="high"] {
+   --color-background: #000000;
+   --color-text: #FFFFFF;
+   --color-text-secondary: #FFFFFF;
+   --color-text-accent: #FFB84D;
+   --color-accent-strong: #FFFFFF;
+   --color-border: #FFFFFF;
+   --color-stroke: #FFFFFF;
+   --color-border-button: #FFFFFF;
+   --color-border-button-hover: #FFFFFF;
+   --color-surface-navigation: #000000;
+   --color-surface-raised: #000000;
+   --color-surface-hero: #000000;
+   --color-surface-section: #000000;
+   --color-border-divider: #FFFFFF;
+   --color-border-input: #FFFFFF;
+   --color-focus: #FFFFFF;
+   --color-surface-card-rose: #000000;
+   --color-surface-card-amber: #000000;
+   --color-surface-card-blue: #000000;
+   --color-surface-card-green: #000000;
+   --color-border-card-rose: #FFFFFF;
+   --color-border-card-amber: #FFFFFF;
+   --color-border-card-blue: #FFFFFF;
+   --color-border-card-green: #FFFFFF;
+   color-scheme: dark;
+}
+ 
+:root[data-contrast="yellow"] {
+   --color-background: #000000;
+   --color-text: #FFE14D;
+   --color-text-secondary: #FFE14D;
+   --color-text-on-accent: #000000;
+   --color-text-accent: #FFE14D;
+   --color-accent-strong: #FFE14D;
+   --color-border: #FFE14D;
+   --color-stroke: #FFE14D;
+   --color-accent: #FFE14D;
+   --color-accent-hover: #FFF0A0;
+   --color-accent-active: #FFF5C2;
+   --color-border-button: #FFE14D;
+   --color-border-button-hover: #FFFFFF;
+   --color-surface-navigation: #000000;
+   --color-surface-raised: #000000;
+   --color-surface-hero: #000000;
+   --color-surface-section: #000000;
+   --color-border-divider: #FFE14D;
+   --color-border-input: #FFE14D;
+   --color-focus: #FFE14D;
+   --color-hero-wave-1: #4D4317;
+   --color-hero-wave-2: #403813;
+   --color-hero-wave-3: #332D0F;
+   --color-hero-wave-4: #26210B;
+   --color-hero-wave-5: #1A1608;
+   --color-surface-card-rose: #000000;
+   --color-surface-card-amber: #000000;
+   --color-surface-card-blue: #000000;
+   --color-surface-card-green: #000000;
+   --color-border-card-rose: #FFE14D;
+   --color-border-card-amber: #FFE14D;
+   --color-border-card-blue: #FFE14D;
+   --color-border-card-green: #FFE14D;
+   --color-icon-rose: #FFE14D;
+   --color-icon-amber: #FFE14D;
+   --color-icon-blue: #FFE14D;
+   --color-icon-green: #FFE14D;
+   color-scheme: dark;
+}
+ 
+:root[data-filter="rose"] #websitify-filter {
+   background-color: rgb(242 139 155 / 0.3);
+}
+ 
+:root[data-filter="sun"] #websitify-filter {
+   background-color: rgb(242 193 78 / 0.3);
+}
+ 
+:root[data-filter="sky"] #websitify-filter {
+   background-color: rgb(106 168 242 / 0.3);
+}
+ 
+:root[data-filter="leaf"] #websitify-filter {
+   background-color: rgb(124 192 143 / 0.3);
+}
+ 
+@layer components {
+ 
+   .ExtensionCard {
+      @apply flex min-h-18 items-center justify-between gap-3 rounded-2xl border py-3 pr-3 pl-4;
+   }
+ 
+   .ExtensionOption {
+      @apply flex h-9 min-w-10 items-center justify-center rounded-lg border-2 border-transparent px-2.5 font-semibold text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-surface-raised aria-pressed:border-border-button aria-pressed:bg-accent aria-pressed:text-text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-focus;
+   }
+}
+ 

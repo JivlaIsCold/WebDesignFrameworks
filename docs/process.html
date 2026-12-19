@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+        const html = document.documentElement;
+        html.dataset.theme = localStorage.getItem("theme") || "light";
+        html.dataset.textSize = localStorage.getItem("textSize") || "default";
+        html.dataset.contrast = localStorage.getItem("contrast") || "default";
+        html.dataset.filter = localStorage.getItem("filter") || "none";
     </script>
     <link rel="stylesheet" href="./assets/app.css">
     <title>Process - Websitify</title>
@@ -36,43 +40,47 @@
         </nav>
     </header>
 
-    <main class="pb-16">
-        <section class="px-5 pt-8 lg:px-8 lg:pt-16" aria-labelledby="process-title">
-            <div class="mx-auto max-w-7xl">
-                <h1 id="process-title" class="text-h1 font-semibold leading-tight text-text">Process</h1>
-            </div>
-        </section>
+    <main class="px-5 pt-12 pb-20 lg:px-8 lg:pt-20">
+        <article class="mx-auto flex max-w-3xl flex-col gap-12 lg:gap-16" aria-labelledby="process-title">
 
-        <section class="px-5 pt-16 lg:px-8" aria-labelledby="mood-title">
-            <div class="mx-auto flex max-w-7xl flex-col gap-5">
-                <h2 id="mood-title" class="text-h2 font-semibold leading-tight text-text">Mood board</h2>
-                <p class="text-p leading-normal text-text">
-                    <a href="#" class="rounded-sm font-semibold text-text-accent underline decoration-2 underline-offset-4 hover:decoration-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">View my mood board</a>
-                </p>
-            </div>
-        </section>
+            <h1 id="process-title" class="text-h1 font-semibold leading-tight text-text">My Process</h1>
 
-        <section class="px-5 pt-16 lg:px-8" aria-labelledby="case-study-title">
-            <div class="mx-auto flex max-w-7xl flex-col gap-5">
-                <h2 id="case-study-title" class="text-h2 font-semibold leading-tight text-text">UX case study</h2>
-                <p class="text-p leading-normal text-text">
-                    <a href="#" class="rounded-sm font-semibold text-text-accent underline decoration-2 underline-offset-4 hover:decoration-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">Read my UX case study</a>
-                </p>
-            </div>
-        </section>
+            <section class="flex flex-col gap-5" aria-labelledby="step-1-title">
+                <h2 id="step-1-title" class="text-h3 font-semibold leading-tight text-text">Step 1: Understanding my User</h2>
+                <p class="text-p leading-relaxed text-text">For my project i had a think about who my users i want to target my website to, I decided to target people with low vision and visual impairments while also targeting elderly people. So the main goal for me when making this project was to achieve a goal of creating something that would benefit users that suffer from visual impairments.</p>
+            </section>
 
-        <section class="px-5 pt-16 lg:px-8" aria-labelledby="design-system-title">
-            <div class="mx-auto flex max-w-7xl flex-col gap-5">
-                <h2 id="design-system-title" class="text-h2 font-semibold leading-tight text-text">Design system</h2>
-                <ul class="flex flex-wrap gap-4 text-p text-text">
-                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg border-2 border-stroke bg-background"></span> Background #F8F9FB</li>
-                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent"></span> Accent #FFB84D</li>
-                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent-light"></span> Accent light #FFD99F</li>
-                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-text"></span> Text #282828</li>
-                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-stroke"></span> Stroke #E5DDD6</li>
-                </ul>
-            </div>
-        </section>
+            <section class="flex flex-col gap-5" aria-labelledby="step-2-title">
+                <h2 id="step-2-title" class="text-h3 font-semibold leading-tight text-text">Step 2: Defining the problem</h2>
+                <p class="text-p leading-relaxed text-text">So the research that i did into this group i used to create clear goals. The site needed easy navigation, when a user joins the website they should already understand where they need to go not be stuck, quick to explain what the extension does not paragraphs on why i built this extension straight to the point, one thing i noticed that for websites is that many of them dont show settings at the front of the page they need to go through extra steps to even get to the settings.</p>
+                <div class="flex flex-col gap-3">
+                    <img src="./assets/GovImage.png" width="736" height="414" alt="Screenshot of the Gov.ie homepage, with no accessibility or display settings shown" class="h-auto w-full rounded-xl border border-stroke">
+                    <p class="text-lg leading-normal text-text">Example: Gov.ie, the government website shows no settings or accessiblity page for a user to change up the website so they can comfortable read.</p>
+                </div>
+            </section>
+
+            <section class="flex flex-col gap-5" aria-labelledby="step-3-title">
+                <h2 id="step-3-title" class="text-h3 font-semibold leading-tight text-text">Step 3: Sketching and wireframing</h2>
+                <p class="text-p leading-relaxed text-text">I went onto pinterest to find some designs that i liked and what i could create and copy that arent over the top and could fit my users, i planned out the structure of my website by creating a wireframe of the website overall i think i stuck to this wireframe.</p>
+                <img src="./assets/Wireframe.png" width="135" height="288" alt="Wireframe of the Websitify homepage, showing the planned layout of each section" class="h-auto w-full max-w-48 rounded-xl border border-stroke">
+                <div class="flex flex-col gap-3">
+                    <div class="grid items-start gap-4 sm:grid-cols-[173fr_379fr]">
+                        <img src="./assets/Example1.png" width="173" height="260" alt="First website design from Pinterest that I used as a reference" class="h-auto w-full rounded-xl border border-stroke">
+                        <img src="./assets/Example2.png" width="379" height="221" alt="Second website design from Pinterest that I used as a reference" class="h-auto w-full rounded-xl border border-stroke">
+                    </div>
+                    <p class="text-lg leading-normal text-text">Here are some examples of images that i found online that i used later on.</p>
+                </div>
+            </section>
+
+            <section class="flex flex-col gap-5" aria-labelledby="step-4-title">
+                <h2 id="step-4-title" class="text-h3 font-semibold leading-tight text-text">Step 4: Designing the Website</h2>
+                <p class="text-p leading-relaxed text-text">So with my wireframe and website examples i then worked on designing the website, firstly was typography i used Utopia to get the font sizes so later on in my other class i could use them so they become responsive, my font that i decided was Atkinson Hyperlegible Next i actually did some research online and it was named a good font for users with low vision. I then went onto the color scheme</p>
+                <img src="./assets/ColorPallete.png" width="275" height="274" alt="My first colour palette: a primary colour, an orange accent colour and a light accent colour" class="h-auto w-full max-w-72 rounded-xl border border-stroke">
+                <p class="text-p leading-relaxed text-text">I went with a orange color themed website however over the time it just failed me i got feedback from my friends and was told it just didnt suit it, i then went through many varations of colors for the website and was given multiple feedback and was told they just didnt fit and i ended up with a website with varations of colors that are light that wont hurt the users eyes i asked my friends what they thought and was told this was well improved theses colors also matched the reference images i used for the design of the website</p>
+                <p class="text-p leading-relaxed text-text">I then built up on the website feature by feature, adding components for sections and buttons that changed on hover, one of the first variations on my website the text was too long so i made the text amount smaller so its quicker to read and straight to the point</p>
+            </section>
+
+        </article>
     </main>
 
     <script>

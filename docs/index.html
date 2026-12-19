@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+        const html = document.documentElement;
+        html.dataset.theme = localStorage.getItem("theme") || "light";
+        html.dataset.textSize = localStorage.getItem("textSize") || "default";
+        html.dataset.contrast = localStorage.getItem("contrast") || "default";
+        html.dataset.filter = localStorage.getItem("filter") || "none";
     </script>
     <link rel="stylesheet" href="./assets/app.css">
+    
     <title>Websitify</title>
 </head>
 <body class="bg-background text-text">
@@ -246,9 +251,330 @@
                 </div>
             </div>
         </section>
-        
-    </main>
 
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="reviews-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 lg:gap-6">
+
+                <h2 id="reviews-title" class="text-h2 font-semibold leading-tight text-text lg:text-center">What people are saying?</h2>
+
+                <p class="text-p leading-normal text-text lg:text-center lg:text-h5">A clearer, more comfortable web—your way.</p>
+
+                <div class="flex flex-col gap-5 lg:grid lg:grid-cols-3 lg:gap-6">
+
+                    <div class="StepCard border-border-card-rose bg-surface-card-rose">
+                        <p class="text-p leading-normal text-text">“Larger text helps me read comfortably without losing my place. Websitify makes everyday browsing easier.”</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <img src="./assets/ProfileIcon.jpg" width="48" height="48" alt="" class="size-12 shrink-0 rounded-full object-cover">
+                            <div class="flex flex-col gap-1">
+                                <p class="text-p font-semibold leading-tight text-text">Maya Patel</p>
+                                <p class="text-lg leading-normal text-text">Bristol, UK</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="StepCard border-border-card-amber bg-surface-card-amber">
+                        <p class="text-p leading-normal text-text">“High contrast makes words and buttons easier to see. I can browse with more confidence.”</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <img src="./assets/ProfileIcon.jpg" width="48" height="48" alt="" class="size-12 shrink-0 rounded-full object-cover">
+                            <div class="flex flex-col gap-1">
+                                <p class="text-p font-semibold leading-tight text-text">James Wilson</p>
+                                <p class="text-lg leading-normal text-text">Leeds, UK</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="StepCard border-border-card-blue bg-surface-card-blue">
+                        <p class="text-p leading-normal text-text">“The colour filters help me find a view that feels comfortable. I can make each page work for my eyes.”</p>
+                        <div class="mt-auto flex items-center gap-4">
+                            <img src="./assets/ProfileIcon.jpg" width="48" height="48" alt="" class="size-12 shrink-0 rounded-full object-cover">
+                            <div class="flex flex-col gap-1">
+                                <p class="text-p font-semibold leading-tight text-text">Aisha Khan</p>
+                                <p class="text-lg leading-normal text-text">London, UK</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="Routine-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 lg:gap-6">
+
+                <p class="text-p font-semibold leading-tight text-text-accent">SMALL CHANGES, AT YOUR PACE</p>
+
+                <h2 id="Routine-title" class="text-h2 font-semibold leading-tight text-text">Build a more comfortable reading routine.</h2>
+
+                <p class="text-p leading-normal text-text">There is no single setting for everyone. Choose the view that feels right for you.</p>
+
+                <div class="flex flex-col gap-5 lg:grid lg:grid-cols-3 lg:gap-6">
+
+                    <div class="StepCard border-border-card-green bg-surface-card-green">
+                        <p class="text-h5 font-semibold leading-tight text-icon-green">01</p>
+                        <h3 class="text-h3 font-semibold leading-tight text-text lg:text-h4">Start with one change</h3>
+                        <p class="text-p leading-normal text-text">Increase text first, then adjust contrast or colours if you need to.</p>
+                    </div>
+
+                    <div class="StepCard border-border-card-blue bg-surface-card-blue">
+                        <p class="text-h5 font-semibold leading-tight text-icon-blue">02</p>
+                        <h3 class="text-h3 font-semibold leading-tight text-text lg:text-h4">Pause when you need to</h3>
+                        <p class="text-p leading-normal text-text">Take a break when reading feels tiring. Return when you feel ready.</p>
+                    </div>
+
+                    <div class="StepCard border-border-card-rose bg-surface-card-rose">
+                        <p class="text-h5 font-semibold leading-tight text-icon-rose">03</p>
+                        <h3 class="text-h3 font-semibold leading-tight text-text lg:text-h4">Keep what works for you</h3>
+                        <p class="text-p leading-normal text-text">Your settings stay the same on every site until you change them.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="px-5 pt-16 pb-16 lg:px-8" aria-labelledby="faq-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-6 lg:gap-10">
+
+                <div class="flex flex-col gap-6 lg:gap-3">
+                    <p class="text-p font-semibold leading-tight text-text">A FEW THINGS YOU MIGHT BE WONDERING</p>
+                    <h2 id="faq-title" class="text-h2 font-semibold leading-tight text-text">FAQ’s</h2>
+                </div>
+
+                <div class="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4">
+
+                    <div class="FaqCard">
+                        <h3 class="text-h5 font-semibold leading-tight text-icon-blue">Q1. Is Websitify free?</h3>
+                        <p class="text-p leading-normal text-text">Yes, Websitify is free to use.</p>
+                    </div>
+
+                    <div class="FaqCard">
+                        <h3 class="text-h5 font-semibold leading-tight text-icon-blue">Q2. Which browsers does it work on?</h3>
+                        <p class="text-p leading-normal text-text">It works on Chrome and Edge. Firefox support is coming soon.</p>
+                    </div>
+
+                    <div class="FaqCard">
+                        <h3 class="text-h5 font-semibold leading-tight text-icon-blue">Q3. How do I turn it on?</h3>
+                        <p class="text-p leading-normal text-text">Click the eye icon in your browser bar. Then pick the settings you want.</p>
+                    </div>
+
+                    <div class="FaqCard">
+                        <h3 class="text-h5 font-semibold leading-tight text-icon-blue">Q4. Does it remember my settings?</h3>
+                        <p class="text-p leading-normal text-text">Yes. Your settings stay the same on every site until you change them.</p>
+                    </div>
+
+                    <div class="FaqCard lg:col-span-2">
+                        <h3 class="text-h5 font-semibold leading-tight text-icon-blue">Q5. Do you collect my data?</h3>
+                        <p class="text-p leading-normal text-text">No. Websitify does not track the sites you visit.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+            <section class="px-5 pt-16 pb-16 lg:px-8" aria-labelledby="form-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 rounded-3xl border border-border-card-green bg-surface-card-green p-5 lg:flex-row lg:gap-12 lg:p-10">
+
+                <div class="flex flex-col gap-5 lg:w-85 lg:shrink-0">
+                    <div class="flex flex-col gap-5 lg:gap-6">
+                        <p class="text-p font-semibold leading-tight text-icon-green">HERE TO HELP</p>
+                        <h2 id="form-title" class="text-h2 font-semibold leading-tight text-text">A little help goes a long way.</h2>
+                        <p class="text-p leading-normal text-text">Have a question about getting started or choosing a setting? Tell us what you need help with.</p>
+                    </div>
+                    <p class="text-p leading-normal text-text">Required fields are clearly labelled. You can leave your name blank.</p>
+                </div>
+
+                <form class="flex flex-col gap-5 lg:flex-1 lg:gap-6">
+
+                    <div class="flex flex-col gap-5 lg:flex-row">
+                        <div class="flex flex-col gap-2 lg:flex-1">
+                            <label for="help-name" class="text-p font-semibold leading-tight text-text">Your name (optional)</label>
+                            <input id="help-name" name="name" type="text" autocomplete="name" placeholder="Your name" class="FormInput">
+                        </div>
+                        <div class="flex flex-col gap-2 lg:flex-1">
+                            <label for="help-email" class="text-p font-semibold leading-tight text-text">Email address (required)</label>
+                            <input id="help-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="FormInput">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="form-topic" class="text-p font-semibold leading-tight text-text">What can we help with? (required)</label>
+                        <input id="form-topic" name="topic" type="text" required placeholder="For example, making text larger" class="FormInput">
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="form-message" class="text-p font-semibold leading-tight text-text">Message (required)</label>
+                        <textarea id="form-message" name="message" required aria-describedby="form-note" placeholder="Tell us what you were trying to do and what happened." class="FormInput min-h-40 resize-y"></textarea>
+                    </div>
+
+                    <p id="form-note" class="text-p leading-normal text-text">Please do not include passwords or sensitive personal information.</p>
+
+                    <button type="submit" class="btn min-h-15 w-full rounded-xl font-semibold lg:w-58 lg:self-start">Send message</button>
+
+                </form>
+            </div>
+        </section>
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="cta-title">
+            <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-surface-hero lg:min-h-80 lg:border lg:border-stroke">
+
+                <svg class="pointer-events-none absolute inset-x-0 bottom-0 hidden h-2/5 w-full lg:block" viewBox="0 0 1200 201" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path class="fill-hero-wave-1 opacity-12" d="M0 55L171 4L343 49L514 57L686 0L857 13L1029 17L1200 37V201H0Z"/>
+                    <path class="fill-hero-wave-2 opacity-18" transform="translate(0 34)" d="M0 6L171 41L343 31L514 48L686 33L857 53L1029 0L1200 27V167H0Z"/>
+                    <path class="fill-hero-wave-3 opacity-24" transform="translate(0 62)" d="M0 22L171 45L343 46L514 9L686 59L857 53L1029 0L1200 27V139H0Z"/>
+                    <path class="fill-hero-wave-4 opacity-30" transform="translate(0 101)" d="M0 14L171 27L343 39L514 0L686 12L857 41L1029 20H1200V100H0Z"/>
+                    <path class="fill-hero-wave-5 opacity-36" transform="translate(0 139)" d="M0 37L171 0L343 25L514 18L686 22L857 38L1029 36L1200 22V62H0Z"/>
+                </svg>
+
+                <div class="relative z-10 flex flex-col gap-6 p-6 lg:px-10 lg:pt-8 lg:pb-12">
+                    <p class="text-p font-semibold leading-tight text-text">A CLEARER VIEW IS A CLICK AWAY</p>
+
+                    <h2 id="cta-title" class="text-h2 font-semibold leading-tight text-text">Make the web feel like your web.</h2>
+
+                    <p class="text-h5 font-semibold leading-snug text-text-accent">Bigger text. Clearer contrast. Colours that work for you.</p>
+
+                    <a href="#" class="btn min-h-15 w-full rounded-xl font-semibold lg:min-h-0 lg:w-auto lg:self-start lg:rounded-full lg:py-3 lg:text-h5">Add to Chrome</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <footer class="px-5 pt-16 pb-10 lg:px-8 lg:pb-20">
+        <div class="mx-auto flex max-w-7xl flex-col gap-6 border-t border-stroke pt-6 lg:flex-row lg:justify-between lg:gap-8 lg:pt-8">
+
+            <div class="flex flex-col gap-6 lg:gap-3">
+                <p class="text-h3 font-semibold leading-tight text-text lg:text-h4">Websitify</p>
+                <p class="text-p leading-normal text-text">A clearer, more comfortable web—your way.</p>
+            </div>
+
+            <div class="flex flex-col gap-6 lg:w-90 lg:gap-2">
+                <nav aria-label="Footer">
+                    <ul class="-mx-2 flex gap-4 lg:gap-8">
+                        <li><a href="index.html" class="NavLink flex min-h-12 items-center px-2 text-p font-semibold lg:text-h5">Home</a></li>
+                        <li><a href="help.html" class="NavLink flex min-h-12 items-center px-2 text-p font-semibold lg:text-h5">Help</a></li>
+                        <li><a href="process.html" class="NavLink flex min-h-12 items-center px-2 text-p font-semibold lg:text-h5">Process</a></li>
+                    </ul>
+                </nav>
+                <p class="text-p leading-normal text-text">Browse Better. See Clearer.</p>
+            </div>
+
+        </div>
+    </footer>
+    
+    <div id="websitify-filter" class="pointer-events-none fixed inset-0 z-40 mix-blend-multiply" aria-hidden="true"></div>
+
+    <section id="websitify-panel" role="dialog" aria-labelledby="websitify-panel-title" tabindex="-1" hidden
+        class="fixed top-4 right-4 z-50 max-h-[calc(100vh-2rem)] w-100 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-t-[30px] rounded-b-[15px] border border-stroke bg-background text-text shadow-lg focus:outline-none">
+
+        <div class="flex h-15 items-center justify-between border-b border-stroke bg-surface-navigation px-4">
+            <div class="flex items-center gap-2.5">
+                <span class="flex size-9 items-center justify-center rounded-[10px] border-2 border-border-button bg-accent text-text-on-accent">
+                    <svg class="size-8" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M20.6654 15.9997C20.6654 18.577 18.576 20.6663 15.9987 20.6663C13.4214 20.6663 11.332 18.577 11.332 15.9997C11.332 13.4223 13.4214 11.333 15.9987 11.333C18.576 11.333 20.6654 13.4223 20.6654 15.9997Z" stroke-width="1.375" stroke="currentColor"/>
+                        <path d="M26.9173 14.5787C27.4346 15.208 27.6933 15.5213 27.6933 16C27.6933 16.4787 27.4346 16.792 26.9173 17.4213C25.024 19.72 20.848 24 16 24C11.152 24 6.97597 19.72 5.08264 17.4213C4.56531 16.792 4.30664 16.4787 4.30664 16C4.30664 15.5213 4.56531 15.208 5.08264 14.5787C6.97597 12.28 11.152 8 16 8C20.848 8 25.024 12.28 26.9173 14.5787Z" stroke-width="1.375" stroke="currentColor"/>
+                    </svg>
+                </span>
+                <h2 id="websitify-panel-title" class="text-[24px] font-semibold leading-none">Websitify</h2>
+            </div>
+            <button id="websitify-close" type="button" aria-label="Close Websitify" class="flex size-10 items-center justify-center rounded-lg text-[28px] leading-none text-text hover:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-focus">&times;</button>
+        </div>
+
+        <div class="flex flex-col gap-3 p-4">
+
+            <div class="ExtensionCard border-border-card-rose bg-surface-card-rose">
+                <div class="flex items-center gap-2.5">
+                    <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M21 21L16.5144 16.5064M16.5144 16.5064L16.514 16.506M16.5144 16.5064C18.106 14.9127 19 12.7525 19 10.5C19 8.24566 18.1045 6.08365 16.5104 4.48959C14.9163 2.89553 12.7543 2 10.5 2C8.24566 2 6.08365 2.89553 4.48959 4.48959C2.89553 6.08365 2 8.24566 2 10.5C2 12.7543 2.89553 14.9163 4.48959 16.5104C6.08365 18.1045 8.24566 19 10.5 19C12.7543 19 14.9163 18.1045 16.5104 16.5104C16.5117 16.5091 16.5131 16.5077 16.5144 16.5064ZM10.5 7V10.5M10.5 10.5V14M10.5 10.5H14M10.5 10.5H7" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
+                    </svg>
+                    <p id="websitify-text-label" class="text-[18px] font-semibold sm:whitespace-nowrap">Text Size</p>
+                </div>
+                <div role="group" aria-labelledby="websitify-text-label" class="flex gap-1 rounded-xl border border-border-card-rose bg-surface-navigation p-1">
+                    <button type="button" class="ExtensionOption text-[14px]" data-setting="textSize" data-value="small" aria-label="Smaller text">A−</button>
+                    <button type="button" class="ExtensionOption text-[18px]" data-setting="textSize" data-value="default" aria-label="Default text size">A</button>
+                    <button type="button" class="ExtensionOption text-[24px]" data-setting="textSize" data-value="large" aria-label="Larger text">A+</button>
+                </div>
+            </div>
+
+            <div class="ExtensionCard border-border-card-amber bg-surface-card-amber">
+                <div class="flex items-center gap-2.5">
+                    <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path opacity="0.2" d="M1.7793 12.0003C1.7793 14.7108 2.85604 17.3103 4.77267 19.2269C6.68929 21.1435 9.28878 22.2203 11.9993 22.2203C14.7098 22.2203 17.3093 21.1435 19.2259 19.2269C21.1425 17.3103 22.2193 14.7108 22.2193 12.0003C22.2193 9.28976 21.1425 6.69026 19.2259 4.77364C17.3093 2.85702 14.7098 1.78027 11.9993 1.78027C9.28878 1.78027 6.68929 2.85702 4.77267 4.77364C2.85604 6.69026 1.7793 9.28976 1.7793 12.0003ZM11.9993 18.6803V5.32027C13.7709 5.32027 15.47 6.02406 16.7228 7.2768C17.9755 8.52954 18.6793 10.2286 18.6793 12.0003C18.6793 13.7719 17.9755 15.471 16.7228 16.7237C15.47 17.9765 13.7709 18.6803 11.9993 18.6803Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+                        <path d="M12.0007 22.2203C6.35635 22.2203 1.7807 17.6446 1.7807 12.0003C1.7807 6.35592 6.35635 1.78027 12.0007 1.78027C17.6451 1.78027 22.2207 6.35592 22.2207 12.0003C22.2207 17.6446 17.6451 22.2203 12.0007 22.2203Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M13.97 18.2804C13.2 18.5204 12.82 18.6404 12.41 18.3404C12 18.0404 12 17.5604 12 16.5804V7.42038C12 6.44038 12 5.96038 12.4 5.66038C12.82 5.36038 13.2 5.48038 13.97 5.72038C15.3029 6.14432 16.4663 6.98134 17.2919 8.11033C18.1176 9.23932 18.5626 10.6017 18.5626 12.0004C18.5626 13.3991 18.1176 14.7615 17.2919 15.8904C16.4663 17.0194 15.3029 17.8564 13.97 18.2804Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                    </svg>
+                    <p id="websitify-contrast-label" class="text-[18px] font-semibold sm:whitespace-nowrap">Contrast</p>
+                </div>
+                <div role="group" aria-labelledby="websitify-contrast-label" class="flex gap-1 rounded-xl border border-border-card-amber bg-surface-navigation p-1">
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="contrast" data-value="default" aria-label="Default contrast">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="white" stroke-width="1.5" stroke="#282828"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="contrast" data-value="high" aria-label="High contrast">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="white"/>
+                            <path d="M11 1C8.34784 1 5.8043 2.05357 3.92893 3.92893C2.05357 5.8043 1 8.34784 1 11C1 13.6522 2.05357 16.1957 3.92893 18.0711C5.8043 19.9464 8.34784 21 11 21V1Z" fill="#282828"/>
+                            <path d="M21 11C21 16.5228 16.5228 21 11 21C5.47715 21 1 16.5228 1 11C1 5.47715 5.47715 1 11 1C16.5228 1 21 5.47715 21 11Z" stroke-width="1.5" stroke="#282828"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="contrast" data-value="yellow" aria-label="Yellow on dark">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="#F2C14E"/>
+                            <path d="M11 1C8.34784 1 5.8043 2.05357 3.92893 3.92893C2.05357 5.8043 1 8.34784 1 11C1 13.6522 2.05357 16.1957 3.92893 18.0711C5.8043 19.9464 8.34784 21 11 21V1Z" fill="#282828"/>
+                            <path d="M21 11C21 16.5228 16.5228 21 11 21C5.47715 21 1 16.5228 1 11C1 5.47715 5.47715 1 11 1C16.5228 1 21 5.47715 21 11Z" stroke-width="1.5" stroke="#282828"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ExtensionCard border-border-card-green bg-surface-card-green">
+                <div class="flex items-center gap-2.5">
+                    <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M13.3997 2.09974C10.2397 1.66974 7.15974 2.69974 4.92974 4.92974C2.69974 7.15974 1.66974 10.2497 2.09974 13.3997C2.62974 17.2897 5.55974 20.6097 9.38974 21.6497C10.2497 21.8797 11.1297 21.9997 12.0097 21.9997H12.1497C13.1797 21.9797 14.1197 21.4497 14.6697 20.5697C15.2097 19.6897 15.2697 18.6197 14.8197 17.6897L14.6197 17.2697C14.1697 16.3297 14.5197 15.4697 15.0097 14.9897C15.4997 14.5097 16.3497 14.1497 17.2897 14.5997L17.6997 14.7997C18.6297 15.2497 19.6997 15.1897 20.5797 14.6497C21.0115 14.3846 21.3691 14.0145 21.6191 13.5738C21.8692 13.1332 22.0036 12.6364 22.0097 12.1297C22.0197 11.2097 21.9097 10.2797 21.6597 9.36974C20.6197 5.53974 17.3097 2.61974 13.4097 2.07974L13.3997 2.09974ZM19.5197 12.9597C19.2197 13.1397 18.8697 13.1597 18.5597 13.0097L18.1497 12.8097C17.4038 12.4454 16.5623 12.3246 15.744 12.4646C14.9257 12.6046 14.1721 12.9982 13.5897 13.5897C12.9982 14.1721 12.6046 14.9257 12.4646 15.744C12.3246 16.5623 12.4454 17.4038 12.8097 18.1497L13.0097 18.5697C13.1597 18.8797 13.1397 19.2297 12.9597 19.5297C12.7697 19.8297 12.4697 19.9997 12.1197 20.0097C11.3797 20.0297 10.6397 19.9297 9.90974 19.7297C6.84974 18.8997 4.50974 16.2497 4.07974 13.1397C3.73974 10.6097 4.55974 8.13974 6.34974 6.34974C7.09192 5.60528 7.97421 5.01521 8.94567 4.61358C9.91713 4.21195 10.9585 4.00672 12.0097 4.00974C12.3797 4.00974 12.7597 4.03974 13.1397 4.08974C16.2497 4.50974 18.8897 6.84974 19.7297 9.91974C19.9297 10.6497 20.0197 11.3897 20.0097 12.1297C20.0097 12.4797 19.8297 12.7897 19.5297 12.9697L19.5197 12.9597Z" fill="currentColor"/>
+                        <path d="M7.3293 12.7596C7.06408 12.7596 6.80973 12.8649 6.62219 13.0525C6.43465 13.24 6.3293 13.4944 6.3293 13.7596C6.3293 14.0248 6.43465 14.2791 6.62219 14.4667C6.80973 14.6542 7.06408 14.7596 7.3293 14.7596C7.59451 14.7596 7.84887 14.6542 8.0364 14.4667C8.22394 14.2791 8.3293 14.0248 8.3293 13.7596C8.3293 13.4944 8.22394 13.24 8.0364 13.0525C7.84887 12.8649 7.59451 12.7596 7.3293 12.7596ZM7.3993 8.92957C7.10225 8.92957 6.81738 9.04757 6.60734 9.25761C6.3973 9.46765 6.2793 9.75253 6.2793 10.0496C6.2793 10.3466 6.3973 10.6315 6.60734 10.8415C6.81738 11.0516 7.10225 11.1696 7.3993 11.1696C7.69634 11.1696 7.98122 11.0516 8.19126 10.8415C8.4013 10.6315 8.5193 10.3466 8.5193 10.0496C8.5193 9.75253 8.4013 9.46765 8.19126 9.25761C7.98122 9.04757 7.69634 8.92957 7.3993 8.92957ZM10.2093 6.05957C10.0451 6.05957 9.8826 6.0919 9.73094 6.15472C9.57929 6.21754 9.44149 6.30961 9.32541 6.42569C9.20934 6.54176 9.11727 6.67956 9.05445 6.83122C8.99163 6.98287 8.9593 7.14542 8.9593 7.30957C8.9593 7.47372 8.99163 7.63627 9.05445 7.78792C9.11727 7.93958 9.20934 8.07738 9.32541 8.19345C9.44149 8.30953 9.57929 8.4016 9.73094 8.46442C9.8826 8.52724 10.0451 8.55957 10.2093 8.55957C10.5408 8.55957 10.8588 8.42787 11.0932 8.19345C11.3276 7.95903 11.4593 7.64109 11.4593 7.30957C11.4593 6.97805 11.3276 6.66011 11.0932 6.42569C10.8588 6.19127 10.5408 6.05957 10.2093 6.05957ZM14.2693 6.16957C13.9033 6.16957 13.5523 6.31496 13.2935 6.57376C13.0347 6.83256 12.8893 7.18357 12.8893 7.54957C12.8893 7.91557 13.0347 8.26658 13.2935 8.52538C13.5523 8.78418 13.9033 8.92957 14.2693 8.92957C14.6353 8.92957 14.9863 8.78418 15.2451 8.52538C15.5039 8.26658 15.6493 7.91557 15.6493 7.54957C15.6493 7.18357 15.5039 6.83256 15.2451 6.57376C14.9863 6.31496 14.6353 6.16957 14.2693 6.16957Z" fill="currentColor"/>
+                    </svg>
+                    <p id="websitify-filter-label" class="text-[18px] font-semibold sm:whitespace-nowrap">Colour Filter</p>
+                </div>
+                <div role="group" aria-labelledby="websitify-filter-label" class="flex gap-1 rounded-xl border border-border-card-green bg-surface-navigation p-1">
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="filter" data-value="none" aria-label="No filter">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="white" stroke-width="1.5" stroke="#282828"/>
+                            <path d="M4.5 17.5L17.5 4.5" stroke-width="1.5" stroke-linecap="round" stroke="#282828"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="filter" data-value="rose" aria-label="Rose filter">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="#F28B9B" stroke-width="1.5" stroke="#9B1C1C"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="filter" data-value="sun" aria-label="Sun filter">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="#F2C14E" stroke-width="1.5" stroke="#6B4500"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="filter" data-value="sky" aria-label="Sky filter">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="#6AA8F2" stroke-width="1.5" stroke="#0B5394"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="ExtensionOption size-8 min-w-0 px-0" data-setting="filter" data-value="leaf" aria-label="Leaf filter">
+                        <svg class="size-5.5" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" fill="#7CC08F" stroke-width="1.5" stroke="#145A30"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ExtensionCard border-border-card-blue bg-surface-card-blue">
+                <div class="flex items-center gap-2.5">
+                    <svg class="size-6 shrink-0 text-icon-blue" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M11.9991 21C13.2023 21.0001 14.3932 20.7589 15.5016 20.2907C16.6099 19.8226 17.6131 19.137 18.4519 18.2744C19.2907 17.4118 19.948 16.3899 20.385 15.2689C20.822 14.1479 21.0298 12.9507 20.9961 11.748C19.7374 12.6241 18.2259 13.0626 16.6938 12.9961C15.1617 12.9296 13.6938 12.3619 12.5157 11.3801C11.3377 10.3983 10.5146 9.05682 10.173 7.5618C9.83147 6.06678 9.9903 4.50096 10.6251 3.10498C8.3858 3.45337 6.36031 4.63365 4.95316 6.41011C3.546 8.18657 2.86075 10.4285 3.03424 12.6881C3.20774 14.9477 4.22721 17.0587 5.88907 18.5995C7.55093 20.1403 9.73286 20.9975 11.9991 21Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                    </svg>
+                    <p id="websitify-dark-label" class="text-[18px] font-semibold sm:whitespace-nowrap">Dark Mode</p>
+                </div>
+                <button id="websitify-dark" type="button" role="switch" aria-checked="false" aria-labelledby="websitify-dark-label"
+                    class="group relative mr-2 h-6 w-11 shrink-0 rounded-full border-2 border-stroke bg-stroke transition-colors duration-150 motion-reduce:transition-none aria-checked:border-icon-blue aria-checked:bg-icon-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card-blue">
+                    <span class="absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform duration-150 motion-reduce:transition-none group-aria-checked:translate-x-5"></span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+    <script src="./assets/extension.js"></script>
     <script>
         const toggle = document.getElementById("theme-toggle");
         const sync = () => {
