@@ -3,55 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    </script>
     <link rel="stylesheet" href="./assets/app.css">
-    <title>Starter</title>
+    <title>Process - Websitify</title>
 </head>
-<body>
-    
-        <header class="px-4 py-5 sm:px-6 lg:px-8">
-            <nav class="mx-auto max-w-7xl rounded-3xl border-2 border-stroke bg-white px-5 py-4 sm:px-7">
+<body class="bg-background text-text">
 
-                <div class="flex flex-wrap items-center justify-between gap-6">
+    <header class="px-5 pt-5 lg:px-8 lg:pt-8">
+        <nav class="mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border-2 border-stroke bg-surface-navigation p-4 lg:flex-row lg:items-center lg:gap-8 lg:rounded-3xl lg:px-8 lg:py-4" aria-label="Main">
 
-                    <h4 class="text-h4 font-semibold text-text">Websitify</h4>
-                    <ul class="flex gap-6">
-                        <li><a href="index.html" class="text-h5 font-normal text-text hover:text-accent">Home</a></li>
-                        <li><a href="help.html" class="text-h5 font-normal text-text hover:text-accent">Help</a></li>
-                        <li><a href="about.html" class="text-h5 font-normal text-text hover:text-accent">About</a></li>
-                    </ul>
-                    <a href="#" class="btn">Get Started</a>
-                    
-                </div>
+            <div class="flex items-center justify-between gap-3 lg:shrink-0">
+                <a href="index.html" class="rounded-sm text-h5 font-semibold text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation lg:text-h4">Websitify</a>
+                <a href="#" class="btn min-h-15 rounded-xl font-semibold lg:hidden">Get Started</a>
+            </div>
 
+            <ul class="grid grid-cols-3 gap-1 lg:mx-auto lg:flex lg:gap-8">
+                <li><a href="index.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5">Home</a></li>
+                <li><a href="help.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5">Help</a></li>
+                <li><a href="process.html" class="NavLink flex min-h-12 items-center justify-center p-2 text-p font-semibold lg:min-h-0 lg:p-0 lg:text-h5" aria-current="page">Process</a></li>
+            </ul>
 
-            </nav>
-        </header>
-     <main class="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
-    <h1 class="text-h1 font-bold">Process</h1>
+            <div class="flex items-center gap-3 lg:shrink-0">
+                <button id="theme-toggle" type="button" aria-pressed="false"
+                    class="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border-2 border-stroke bg-surface-navigation px-5 text-p font-semibold text-text transition-colors duration-150 motion-reduce:transition-none hover:border-accent-strong hover:bg-surface-hero focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-navigation lg:min-h-0 lg:flex-none lg:rounded-full lg:py-2">
+                    Dark mode
+                </button>
+                <a href="#" class="btn hidden font-semibold lg:inline-flex">Get Started</a>
+            </div>
 
-    <section>
-      <h2 class="text-h3 font-semibold">Mood board</h2>
-      <p class="text-p"><a href="" class="underline">View my mood board</a></p>
-    </section>
+        </nav>
+    </header>
 
-    <section>
-      <h2 class="text-h3 font-semibold">UX case study</h2>
-      <p class="text-p"><a href="" class="underline">Read my UX case study</a></p>
-    </section>
+    <main class="pb-16">
+        <section class="px-5 pt-8 lg:px-8 lg:pt-16" aria-labelledby="process-title">
+            <div class="mx-auto max-w-7xl">
+                <h1 id="process-title" class="text-h1 font-semibold leading-tight text-text">Process</h1>
+            </div>
+        </section>
 
-    <section>
-      <h2 class="text-h3 font-semibold">Design system</h2>
-      <ul class="mt-4 flex flex-wrap gap-4 text-p">
-        <li class="flex items-center gap-2"><span class="size-10 rounded-lg border-2 border-stroke bg-background"></span> Background #F8F9FB</li>
-        <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent"></span> Accent #FFB84D</li>
-        <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent-light"></span> Accent light #FFD99F</li>
-        <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-text"></span> Text #27262B</li>
-        <li class="flex items-center gap-2"><span class="size-10 rounded-lg border-2 border-stroke bg-white"></span> Stroke #E3E3E3</li>
-      </ul>
-      
-    </section>
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="mood-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5">
+                <h2 id="mood-title" class="text-h2 font-semibold leading-tight text-text">Mood board</h2>
+                <p class="text-p leading-normal text-text">
+                    <a href="#" class="rounded-sm font-semibold text-text-accent underline decoration-2 underline-offset-4 hover:decoration-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">View my mood board</a>
+                </p>
+            </div>
+        </section>
 
-    
-  </main>
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="case-study-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5">
+                <h2 id="case-study-title" class="text-h2 font-semibold leading-tight text-text">UX case study</h2>
+                <p class="text-p leading-normal text-text">
+                    <a href="#" class="rounded-sm font-semibold text-text-accent underline decoration-2 underline-offset-4 hover:decoration-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background">Read my UX case study</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="px-5 pt-16 lg:px-8" aria-labelledby="design-system-title">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5">
+                <h2 id="design-system-title" class="text-h2 font-semibold leading-tight text-text">Design system</h2>
+                <ul class="flex flex-wrap gap-4 text-p text-text">
+                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg border-2 border-stroke bg-background"></span> Background #F8F9FB</li>
+                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent"></span> Accent #FFB84D</li>
+                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-accent-light"></span> Accent light #FFD99F</li>
+                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-text"></span> Text #282828</li>
+                    <li class="flex items-center gap-2"><span class="size-10 rounded-lg bg-stroke"></span> Stroke #E5DDD6</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const toggle = document.getElementById("theme-toggle");
+        const sync = () => {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            toggle.setAttribute("aria-pressed", isDark);
+            toggle.textContent = isDark ? "Light mode" : "Dark mode";
+        };
+        sync();
+        toggle.addEventListener("click", () => {
+            const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem("theme", next);
+            sync();
+        });
+    </script>
+
 </body>
 </html>
